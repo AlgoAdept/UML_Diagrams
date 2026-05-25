@@ -1,6 +1,6 @@
-import { Database } from './singleton/Database';
-import { NotificationFactory } from './factory/NotificationFactory';
-import { MealBuilder } from './builder/MealBuilder';
+import { Database } from './creational/singleton/Database';
+import { NotificationFactory } from './creational/factory/NotificationFactory';
+import { MealBuilder } from './creational/builder/MealBuilder';
 
 function demoSingleton() {
   console.log('\n-- Singleton: Database Connection --');

@@ -20,7 +20,7 @@ classDiagram
 
 ## Project implementation
 
-- Files: [src/builder/Meal.ts](src/builder/Meal.ts), [src/builder/MealBuilder.ts](src/builder/MealBuilder.ts)
+- Files: [src/creational/builder/Meal.ts](src/creational/builder/Meal.ts), [src/creational/builder/MealBuilder.ts](src/creational/builder/MealBuilder.ts)
 
 ### Code walkthrough
 

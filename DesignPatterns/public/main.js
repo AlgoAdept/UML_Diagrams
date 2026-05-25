@@ -66,6 +66,19 @@ document.querySelectorAll('button[data-action]').forEach(btn => {
       if (sugar) qs.set('sugar','1');
       callDemo('/api/demo/decorator?' + qs.toString());
     }
+    if (action === 'observer') {
+      const count = document.getElementById('observer-count').value || '3';
+      const message = document.getElementById('observer-message').value || '';
+      const qs = new URLSearchParams({ count, message });
+      callDemo('/api/demo/observer?' + qs.toString());
+    }
+    if (action === 'strategy') {
+      const strategy = document.getElementById('strategy-type').value;
+      const amount = document.getElementById('strategy-amount').value || '100';
+      const value = document.getElementById('strategy-value').value || '10';
+      const qs = new URLSearchParams({ strategy, amount, value });
+      callDemo('/api/demo/strategy?' + qs.toString());
+    }
   });
 });
 

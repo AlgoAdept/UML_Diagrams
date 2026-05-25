@@ -76,6 +76,34 @@
           <label><input type="checkbox" id="decorator-sugar"/> Sugar</label>
           <button data-action="decorator">Make Coffee</button>
         </article>
+        <article class="card">
+          <div class="card-header">
+            <img src="icons/singleton.svg" class="icon" alt="observer" />
+            <h3>Observer</h3>
+          </div>
+          <p>Subscribe observers to a subject and emit events.</p>
+          <label>Observers count: <input id="observer-count" value="3" type="number" min="1"/></label>
+          <label>Message: <input id="observer-message" placeholder="Hello"/></label>
+          <button data-action="observer">Notify</button>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <img src="icons/builder.svg" class="icon" alt="strategy" />
+            <h3>Strategy</h3>
+          </div>
+          <p>Choose a pricing strategy to calculate final price.</p>
+          <label>Strategy:
+            <select id="strategy-type">
+              <option value="none">None</option>
+              <option value="percent">Percentage</option>
+              <option value="fixed">Fixed</option>
+            </select>
+          </label>
+          <label>Amount: <input id="strategy-amount" value="100" type="number"/></label>
+          <label>Value (percent or fixed): <input id="strategy-value" value="10" type="number"/></label>
+          <button data-action="strategy">Calculate</button>
+        </article>
       </section>
 
       <section id="log">

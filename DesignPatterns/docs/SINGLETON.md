@@ -24,7 +24,7 @@ classDiagram
 
 ## Project implementation
 
-- File: [src/singleton/Database.ts](src/singleton/Database.ts)
+ - File: [src/creational/singleton/Database.ts](src/creational/singleton/Database.ts)
 
 The `Database` class in this project uses a private static `instance` and a private constructor.
 

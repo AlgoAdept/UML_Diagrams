@@ -1,9 +1,9 @@
 import express from 'express';
 import path from 'path';
 
-import { Database } from './singleton/Database';
-import { NotificationFactory } from './factory/NotificationFactory';
-import { MealBuilder } from './builder/MealBuilder';
+import { Database } from './creational/singleton/Database';
+import { NotificationFactory } from './creational/factory/NotificationFactory';
+import { MealBuilder } from './creational/builder/MealBuilder';
 
 // Adapter imports
 import { PayPalGateway } from './structural/adapter/PayPalGateway';
@@ -15,6 +15,12 @@ import { StripeAdapter } from './structural/adapter/StripeAdapter';
 import { SimpleCoffee } from './structural/decorator/SimpleCoffee';
 import { MilkDecorator } from './structural/decorator/MilkDecorator';
 import { SugarDecorator } from './structural/decorator/SugarDecorator';
+// Behavioral imports
+import { Subject } from './behavioral/observer/Subject';
+import { ConsoleObserver } from './behavioral/observer/ConsoleObserver';
+import { NoDiscountStrategy } from './behavioral/strategy/NoDiscountStrategy';
+import { PercentageDiscountStrategy } from './behavioral/strategy/PercentageDiscountStrategy';
+import { FixedDiscountStrategy } from './behavioral/strategy/FixedDiscountStrategy';
 
 const app = express();
 const PORT = process.env.PORT ? Number(process.env.PORT) : 3000;
@@ -81,6 +87,39 @@ app.get('/api/demo/decorator', (req, res) => {
   if (milk) beverage = new MilkDecorator(beverage);
   if (sugar) beverage = new SugarDecorator(beverage);
   res.json({ ok: true, output: [`${beverage.getDescription()} - $${beverage.cost().toFixed(2)}`] });
+});
+
+app.get('/api/demo/observer', (req, res) => {
+  // Demonstrate creating a subject and observers, then notifying
+  const obsCount = Number(req.query.count || '3');
+  const subject = new Subject();
+  const observers = [];
+  for (let i = 1; i <= obsCount; i++) {
+    const o = new ConsoleObserver(String(i));
+    observers.push(o);
+    subject.subscribe(o);
+  }
+  const message = (req.query.message as string) || 'Hello observers';
+  const outputs = subject.notify(message);
+  res.json({ ok: true, output: outputs });
+});
+
+app.get('/api/demo/strategy', (req, res) => {
+  const strategy = (req.query.strategy as string) || 'none';
+  const amount = Number(req.query.amount || '100');
+  let impl;
+  switch (strategy) {
+    case 'percent':
+      impl = new PercentageDiscountStrategy();
+      break;
+    case 'fixed':
+      impl = new FixedDiscountStrategy();
+      break;
+    default:
+      impl = new NoDiscountStrategy();
+  }
+  const final = impl.calculate(amount, Number(req.query.value || '10'));
+  res.json({ ok: true, output: [`Original: ${amount}`, `Final: ${final.toFixed(2)}`, `Strategy: ${strategy}`] });
 });
 
 app.listen(PORT, () => {

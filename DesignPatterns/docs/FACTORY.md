@@ -24,7 +24,7 @@ classDiagram
 
 ## Project implementation
 
-- Files: [src/factory/Notification.ts](src/factory/Notification.ts), [src/factory/EmailNotification.ts](src/factory/EmailNotification.ts), [src/factory/SMSNotification.ts](src/factory/SMSNotification.ts), [src/factory/NotificationFactory.ts](src/factory/NotificationFactory.ts)
+- Files: [src/creational/factory/Notification.ts](src/creational/factory/Notification.ts), [src/creational/factory/EmailNotification.ts](src/creational/factory/EmailNotification.ts), [src/creational/factory/SMSNotification.ts](src/creational/factory/SMSNotification.ts), [src/creational/factory/NotificationFactory.ts](src/creational/factory/NotificationFactory.ts)
 
 ### Code walkthrough
 

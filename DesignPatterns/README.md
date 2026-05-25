@@ -21,23 +21,23 @@ npx ts-node src/index.ts
 **What's in this repo**
 
 - `src/index.ts`: Demo runner that executes the three examples.
-- `src/singleton/Database.ts`: Singleton example.
-- `src/factory/*`: Factory example (interface + concrete notifications + factory).
-- `src/builder/*`: Builder example (product + builder).
+	- `src/creational/singleton/Database.ts`: Singleton example.
+	- `src/creational/factory/*`: Factory example (interface + concrete notifications + factory).
+	- `src/creational/builder/*`: Builder example (product + builder).
 
 **What's happening in the code (brief)**
 
-- Singleton — `src/singleton/Database.ts`:
+ - Singleton — `src/creational/singleton/Database.ts`:
 	- Purpose: ensure only one shared database connection exists across the application.
 	- How it works: the `Database` class has a private static `instance` and a private constructor. `Database.getInstance(connectionString?)` creates the instance once (requiring a connection string on first call) and returns the same instance on subsequent calls.
 	- Why use it: prevents duplicated connections and ensures shared state (connection pool, config) is consistent across modules. Useful for resources that are expensive or must be globally consistent (DB clients, logger singletons, cache managers).
 
-- Factory — `src/factory/NotificationFactory.ts` and `src/factory/*`:
+ - Factory — `src/creational/factory/NotificationFactory.ts` and `src/creational/factory/*`:
 	- Purpose: create notification objects (email, SMS) without exposing constructor details to callers.
 	- How it works: the `Notification` interface defines `send(...)`. Concrete classes `EmailNotification` and `SMSNotification` implement it. `NotificationFactory.create(type)` returns the appropriate implementation based on a simple discriminator.
 	- Why use it: centralizes creation logic, keeps calling code decoupled from concrete classes, and makes it easy to add new notification types or change creation behavior (e.g., configuration, provider selection) without changing callers.
 
-- Builder — `src/builder/MealBuilder.ts` and `src/builder/Meal.ts`:
+ - Builder — `src/creational/builder/MealBuilder.ts` and `src/creational/builder/Meal.ts`:
 	- Purpose: construct complex `Meal` objects step-by-step using a fluent API.
 	- How it works: `MealBuilder` exposes methods like `addBurger()`, `addFries()`, and `addDrink()` that mutate an internal `Meal` instance and return `this` for chaining; `build()` returns the final `Meal` product.
 	- Why use it: separates construction logic from the `Meal` product, supports readable step-by-step composition, and allows optional parts to be added flexibly (useful for assembling complex objects like HTTP requests, UI components, or configuration objects).
@@ -51,9 +51,9 @@ npx ts-node src/index.ts
 **Where to look in the code**
 
 - Demo runner: [src/index.ts](src/index.ts)
-- Singleton: [src/singleton/Database.ts](src/singleton/Database.ts)
-- Factory: [src/factory/NotificationFactory.ts](src/factory/NotificationFactory.ts) and implementations in `src/factory/`
-- Builder: [src/builder/MealBuilder.ts](src/builder/MealBuilder.ts) and `src/builder/Meal.ts`
+ - Singleton: [src/creational/singleton/Database.ts](src/creational/singleton/Database.ts)
+ - Factory: [src/creational/factory/NotificationFactory.ts](src/creational/factory/NotificationFactory.ts) and implementations in `src/creational/factory/`
+ - Builder: [src/creational/builder/MealBuilder.ts](src/creational/builder/MealBuilder.ts) and `src/creational/builder/Meal.ts`
 
 **Next ideas**
 
@@ -94,5 +94,7 @@ Pattern theory & implementation docs
 - Builder: [docs/BUILDER.md](docs/BUILDER.md)
 - Adapter: [docs/ADAPTER.md](docs/ADAPTER.md)
 - Decorator: [docs/DECORATOR.md](docs/DECORATOR.md)
+ - Observer: [docs/OBSERVER.md](docs/OBSERVER.md)
+ - Strategy: [docs/STRATEGY.md](docs/STRATEGY.md)
 
 
