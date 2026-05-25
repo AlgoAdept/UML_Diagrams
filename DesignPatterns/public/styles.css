@@ -1,0 +1,22 @@
+body { font-family: system-ui, Arial, sans-serif; padding: 24px; background: #f3f6fb; }
+main { max-width: 1000px; margin: 0 auto; }
+.grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:12px; margin-bottom:16px }
+.card { background: white; border-radius:10px; padding:12px 14px; box-shadow: 0 6px 18px rgba(20,30,60,0.08) }
+.card h3 { margin-top:0 }
+label { display:block; margin:6px 0 }
+input[type="text"], input[type="number"], select { padding:6px 8px; width:100%; box-sizing:border-box }
+.card-header { display:flex; align-items:center; gap:10px; margin-bottom:8px }
+.icon { width:48px; height:48px; filter: drop-shadow(0 6px 12px rgba(16,24,40,0.08)); border-radius:8px }
+button { padding:8px 12px; cursor:pointer; border-radius:6px; border: none; background:linear-gradient(90deg,#2563eb,#0b63ff); color:white; box-shadow: 0 6px 12px rgba(11,99,255,0.12); transition: transform .12s ease, box-shadow .12s ease }
+button:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(11,99,255,0.18) }
+.log { background: #0b1220; color: #dddbfe; padding:12px; min-height:120px; border-radius:8px; overflow:auto }
+.log-line { padding:6px 8px; border-bottom:1px solid rgba(255,255,255,0.03) }
+.log-line:first-child { border-top:1px solid rgba(255,255,255,0.03) }
+
+/* Theme accents */
+body { background: radial-gradient(1200px 400px at 10% 10%, rgba(59,130,246,0.06), transparent), linear-gradient(180deg,#f8fbff, #eef6ff); }
+
+.card { border: 1px solid rgba(15,23,42,0.04) }
+.card p { color: #374151 }
+
+

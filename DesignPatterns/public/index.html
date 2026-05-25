@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Design Patterns Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Design Patterns Demo (Creational & Structural)</h1>
+
+      <section class="grid">
+        <article class="card">
+          <div class="card-header">
+            <img src="icons/singleton.svg" class="icon" alt="singleton" />
+            <h3>Singleton</h3>
+          </div>
+          <p>Single shared resource (DB connection).</p>
+          <button data-action="singleton">Run Singleton</button>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <img src="icons/factory.svg" class="icon" alt="factory" />
+            <h3>Factory</h3>
+          </div>
+          <p>Create objects without exposing construction logic.</p>
+          <label>Type:
+            <select id="factory-type">
+              <option value="email">Email</option>
+              <option value="sms">SMS</option>
+            </select>
+          </label>
+          <label>Recipient: <input id="factory-recipient" placeholder="alice@example.com" /></label>
+          <label>Message: <input id="factory-message" placeholder="Hello" /></label>
+          <button data-action="factory">Send</button>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <img src="icons/builder.svg" class="icon" alt="builder" />
+            <h3>Builder</h3>
+          </div>
+          <p>Compose complex objects step-by-step.</p>
+          <label><input type="checkbox" id="builder-burger" checked/> Burger</label>
+          <label><input type="checkbox" id="builder-fries" checked/> Fries</label>
+          <label><input type="checkbox" id="builder-drink" checked/> Drink</label>
+          <button data-action="builder">Build Meal</button>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <img src="icons/adapter.svg" class="icon" alt="adapter" />
+            <h3>Adapter</h3>
+          </div>
+          <p>Use different payment gateways behind a common interface.</p>
+          <label>Gateway:
+            <select id="adapter-gateway">
+              <option value="both">Both</option>
+              <option value="stripe">Stripe</option>
+              <option value="paypal">PayPal</option>
+            </select>
+          </label>
+          <label>Amount: <input id="adapter-amount" value="9.99"/></label>
+          <button data-action="adapter">Charge</button>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <img src="icons/decorator.svg" class="icon" alt="decorator" />
+            <h3>Decorator</h3>
+          </div>
+          <p>Attach responsibilities to objects dynamically.</p>
+          <label><input type="checkbox" id="decorator-milk"/> Milk</label>
+          <label><input type="checkbox" id="decorator-sugar"/> Sugar</label>
+          <button data-action="decorator">Make Coffee</button>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <img src="icons/singleton.svg" class="icon" alt="observer" />
+            <h3>Observer</h3>
+          </div>
+          <p>Subscribe observers to a subject and emit events.</p>
+          <label>Observers count: <input id="observer-count" value="3" type="number" min="1"/></label>
+          <label>Message: <input id="observer-message" placeholder="Hello"/></label>
+          <button data-action="observer">Notify</button>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <img src="icons/builder.svg" class="icon" alt="strategy" />
+            <h3>Strategy</h3>
+          </div>
+          <p>Choose a pricing strategy to calculate final price.</p>
+          <label>Strategy:
+            <select id="strategy-type">
+              <option value="none">None</option>
+              <option value="percent">Percentage</option>
+              <option value="fixed">Fixed</option>
+            </select>
+          </label>
+          <label>Amount: <input id="strategy-amount" value="100" type="number"/></label>
+          <label>Value (percent or fixed): <input id="strategy-value" value="10" type="number"/></label>
+          <button data-action="strategy">Calculate</button>
+        </article>
+      </section>
+
+      <section id="log">
+        <h2>Interactive Log</h2>
+        <div id="result" class="log">Ready — click a card action.</div>
+      </section>
+    </main>
+    <script src="main.js"></script>
+  </body>
+</html>
